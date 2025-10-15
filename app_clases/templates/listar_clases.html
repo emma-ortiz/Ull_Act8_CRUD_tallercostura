@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<title>Lista de Clases</title>
+	<style>
+		body { font-family: Arial, sans-serif; margin: 20px; }
+		table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+		th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+		th { background-color: #f2f2f2; }
+		.btn { margin: 5px; padding: 5px 10px; text-decoration: none; color: white; }
+		.editar { background-color: #007BFF; }
+		.borrar { background-color: #DC3545; }
+		.agregar { background-color: #28A745; display: inline-block; margin: 10px 0; padding: 10px 15px; color: white; text-decoration: none; }
+	</style>
+</head>
+<body>
+	<h1>Listado de Clases</h1>
+	<table>
+		<thead>
+			<tr>
+				<th>Nombre</th>
+				<th>Descripción</th>
+				<th>Duración</th>
+				<th>Capacidad</th>
+				<th>Nivel</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for clase in clases %}
+			<tr>
+				<td>{{ clase.nombre }}</td>
+				<td>{{ clase.descripcion }}</td>
+				<td>{{ clase.duracion }}</td>
+				<td>{{ clase.capacidad }}</td>
+				<td>{{ clase.nivel }}</td>
+				<td>
+					<a href="/editar/{{ clase.id }}/" class="btn editar">Editar</a>
+					<a href="/borrar/{{ clase.id }}/" class="btn borrar">Borrar</a>
+				</td>
+			</tr>
+			{% empty %}
+			<tr>
+				<td colspan="6">No hay clases registradas.</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+	<a href="/agregar/" class="btn agregar">Agregar Clase</a>
+</body>
+</html>
